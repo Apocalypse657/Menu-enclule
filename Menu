@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>L’Enclume Enchantée — Menu Interactif</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600&family=Crimson+Text:ital,wght@0,400;0,600;1,400&display=swap');
+
+  body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Crimson Text', serif;
+    background: #0d0d17;
+    color: #f0e6d2;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+  }
+
+  .menu-container {
+    width: 850px;
+    max-width: 95vw;
+    height: 1100px;
+    position: relative;
+    perspective: 1500px;
+  }
+
+  .page {
+    width: 100%;
+    height: 100%;
+    background: rgba(255, 255, 255, 0.03);
+    border: 2px solid rgba(212, 175, 55, 0.3);
+    border-radius: 15px;
+    padding: 2rem 3rem;
+    box-shadow: 0 0 20px rgba(212, 175, 55, 0.1);
+    position: absolute;
+    top: 0;
+    left: 0;
+    backface-visibility: hidden;
+    transition: transform 0.8s ease;
+    overflow-y: auto;
+  }
+
+  .page.hidden {
+    display: none;
+  }
+
+  header.page-header {
+    text-align: center;
+    margin-bottom: 2rem;
+  }
+
+  header.page-header h1 {
+    font-family: 'Cinzel', serif;
+    font-size: 3rem;
+    color: #d4af37;
+    letter-spacing: 2px;
+    margin-bottom: 0.5rem;
+  }
+
+  header.page-header p {
+    font-style: italic;
+    color: #cfc6ac;
+  }
+
+  h2 {
+    font-family: 'Cinzel', serif;
+    color: #d4af37;
+    border-bottom: 1px solid #d4af37;
+    padding-bottom: 0.5rem;
+    margin-top: 2rem;
+  }
+
+  p.description {
+    margin: 0.5rem 0 1.5rem;
+    color: #cfc6ac;
+    font-style: italic;
+  }
+
+  .item {
+    display: flex;
+    justify-content: space-between;
+    margin: 0.4rem 0;
+    border-bottom: 1px dashed rgba(212, 175, 55, 0.3);
+    padding-bottom: 0.3rem;
+  }
+
+  .name {
+    font-weight: 600;
+  }
+
+  .details {
+    font-size: 0.9rem;
+    color: #e6d8b7;
+    display: block;
+  }
+
+  .price {
+    color: #d4af37;
+  }
+
+  .controls {
+    position: absolute;
+    top: 50%;
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    transform: translateY(-50%);
+    pointer-events: none;
+  }
+
+  .controls button {
+    background: rgba(212, 175, 55, 0.3);
+    border: 1px solid #d4af37;
+    color: #f0e6d2;
+    font-size: 2rem;
+    padding: 0.2rem 1rem;
+    cursor: pointer;
+    pointer-events: all;
+    border-radius: 10px;
+    transition: background 0.3s;
+  }
+
+  .controls button:hover {
+    background: rgba(212, 175, 55, 0.6);
+  }
+
+  footer {
+    text-align: center;
+    padding: 1rem;
+    font-size: 0.9rem;
+    color: #cfc6ac;
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    background: rgba(0,0,0,0.1);
+  }
+
+  .address {
+    text-align: center;
+    margin-top: 1rem;
+    font-style: italic;
+    color: #cfc6ac;
+  }
+</style>
+</head>
+<body>
+
+<div class="menu-container">
+
+  <!-- Pages -->
+  <div class="page" id="page0">
+    <header class="page-header">
+      <h1>🪄 L’Enclume Enchantée</h1>
+      <p>“Ici, le feu danse, le pain chante et la magie parfume l’air.”</p>
+      <p class="address">📍 12 Rue des Forgerons, 75001 Paris</p>
+    </header>
+  </div>
+
+  <div class="page hidden" id="page1">
+    <h2>✨ Entrées Enchantées</h2>
+    <p class="description">Avant le festin, éveillons la magie des sens.</p>
+    <div class="item"><span class="name">Soupe de la Lune Rousse</span><span class="price">10,90 €</span><span class="details">Velouté de potiron et carottes rôties, parfumé aux herbes lunaires.</span></div>
+    <div class="item"><span class="name">Croquant des Sous-Bois</span><span class="price">11,50 €</span><span class="details">Salade forestière, champignons croustillants, vinaigrette magique.</span></div>
+    <div class="item"><span class="name">Œufs du Phénix Doré</span><span class="price">12,90 €</span><span class="details">Œufs pochés, crème d’épices rares, brume dorée de safran.</span></div>
+    <div class="item"><span class="name">Brume des Falaises Nordiques</span><span class="price">13,90 €</span><span class="details">Soupe de poisson fumé et algues magiques, servie en vapeur.</span></div>
+    <div class="item"><span class="name">Croustade des Alchimistes</span><span class="price">14,50 €</span><span class="details">Tartelette aux légumes anciens et fines herbes ensorcelées.</span></div>
+  </div>
+
+  <div class="page hidden" id="page2">
+    <h2>🍔 Festins du Forgeron</h2>
+    <p class="description">L’enclume chante, le feu danse, les saveurs s’élèvent.</p>
+    <div class="item"><span class="name">Burger du Dragon Noir</span><span class="price">22,90 €</span><span class="details">Steak de bœuf fumé, cheddar doré, pain noir à la cendre magique.</span></div>
+    <div class="item"><span class="name">Braise du Forgeron</span><span class="price">23,90 €</span><span class="details">Viande braisée aux herbes en fusion, purée de racines enchantée.</span></div>
+    <div class="item"><span class="name">Pâtes du Soleil Déchu</span><span class="price">21,90 €</span><span class="details">Pâtes fraîches, sauce au potiron doré et éclats de noix magiques.</span></div>
+    <div class="item"><span class="name">Risotto des Nymphes</span><span class="price">22,50 €</span><span class="details">Risotto crémeux aux champignons forestiers et fleurs comestibles.</span></div>
+    <div class="item"><span class="name">Tendre Sortilège (végane)</span><span class="price">19,90 €</span><span class="details">Légumes rôtis, sauce aux herbes enchantées, graines dorées.</span></div>
+  </div>
+
+  <div class="page hidden" id="page3">
+    <h2>🍰 Douceurs & Délices</h2>
+    <p class="description">Quand la magie devient sucrée.</p>
+    <div class="item"><span class="name">Mousse du Crépuscule</span><span class="price">9,50 €</span><span class="details">Mousse au chocolat noir, pointe de vanille des étoiles.</span></div>
+    <div class="item"><span class="name">Fruits des Fées</span><span class="price">8,90 €</span><span class="details">Assortiment de fruits frais et nectar enchanté.</span></div>
+    <div class="item"><span class="name">Tarte Étoilée</span><span class="price">9,90 €</span><span class="details">Tartelette aux fruits rouges et crème légère aux fleurs.</span></div>
+    <div class="item"><span class="name">Crème des Songes</span><span class="price">9,50 €</span><span class="details">Crème vanillée, touche de caramel enchanté et poussière d’or.</span></div>
+    <div class="item"><span class="name">Gâteau des Sorcières du Sud</span><span class="price">10,50 €</span><span class="details">Gâteau moelleux aux épices et fruits confits magiques.</span></div>
+  </div>
+
+  <!-- Flèches -->
+  <div class="controls">
+    <button id="prev">&#8592;</button>
+    <button id="next">&#8594;</button>
+  </div>
+
+</div>
+
+<footer>
+  © 2025 L’Enclume Enchantée — Site conçu avec amour et poussière d’étoiles ✨
+</footer>
+
+<script>
+  const pages = document.querySelectorAll('.page');
+  let currentPage = 0;
+
+  function showPage(index) {
+    pages.forEach((p, i) => {
+      p.classList.add('hidden');
+      if (i === index) p.classList.remove('hidden');
+    });
+  }
+
+  document.getElementById('prev').addEventListener('click', () => {
+    currentPage = (currentPage - 1 + pages.length) % pages.length;
+    showPage(currentPage);
+  });
+
+  document.getElementById('next').addEventListener('click', () => {
+    currentPage = (currentPage + 1) % pages.length;
+    showPage(currentPage);
+  });
+
+  // Affiche la première page au chargement
+  showPage(currentPage);
+</script>
+
+</body>
+</html>
